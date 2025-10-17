@@ -2,6 +2,7 @@ import { Layout } from "../components/layout/Layout";
 import { Section } from "../components/ui/Section";
 import { Card } from "../components/ui/Card";
 import { industriesContent } from "../content/industries-content";
+import { getIndustryImage } from "../utils/industryImages";
 
 export const IndustriesPage: React.FC = () => {
   return (
@@ -31,10 +32,19 @@ export const IndustriesPage: React.FC = () => {
           {industriesContent.sectors.map((sector, index) => (
             <div key={sector.id} id={sector.id}>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <div className="rounded-lg flex items-center justify-center bg-gray-100 min-h-[400px] order-2 lg:order-1">
-                  <div className="text-2xl text-gray-500">{sector.name}</div>
+                <div className="rounded-lg overflow-hidden bg-gray-100 order-2 lg:order-1">
+                  {getIndustryImage(sector.name) ? (
+                    <img
+                      src={getIndustryImage(sector.name)}
+                      alt={sector.name}
+                      className="w-full h-full object-cover min-h-[400px]"
+                    />
+                  ) : (
+                    <div className="w-full min-h-[400px] flex items-center justify-center text-gray-500">
+                      {sector.name}
+                    </div>
+                  )}
                 </div>
-
                 <div className="order-1 lg:order-2">
                   <div className="mb-2 text-sm font-semibold text-saudi-green uppercase tracking-wider">
                     {sector.tagline}
