@@ -6,7 +6,7 @@ export const siteContent = {
       "Industrial cybersecurity solutions built in the Kingdom for critical infrastructure protection.",
     location: "Riyadh, Saudi Arabia",
     email: "ali@rawdahlabs.com",
-    phone: "+966 XX XXX XXXX",
+    phone: "+966 55 288 2726",
   },
   hero: {
     title: "Securing Saudi Arabia's Critical Infrastructure",

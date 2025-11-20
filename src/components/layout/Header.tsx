@@ -12,6 +12,15 @@ const navItems = [
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
@@ -20,8 +29,6 @@ export const Header: React.FC = () => {
     } else {
       document.body.style.overflow = "unset";
     }
-
-    // Cleanup on unmount
     return () => {
       document.body.style.overflow = "unset";
     };
@@ -29,15 +36,16 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      style={{
-        background: "linear-gradient(135deg, #0A1828 0%, #06111D 100%)",
-      }}
-      className="fixed w-full top-0 z-50 backdrop-blur-md bg-primary-navy/95 border-b border-primary-navy/25"
+      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
+        scrolled || mobileMenuOpen
+          ? "bg-cyber-black/80 backdrop-blur-md border-b border-white/10"
+          : "bg-transparent border-b border-transparent"
+      }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 sm:h-20">
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="font-bold tracking-tight text-xl sm:text-2xl text-white">
+        <div className="flex justify-between items-center h-20">
+          <Link to="/" className="flex items-center space-x-2 group">
+            <div className="font-display font-bold tracking-tight text-2xl text-white group-hover:text-neon-blue transition-colors">
               {siteContent.company.name}
             </div>
           </Link>
@@ -47,11 +55,18 @@ export const Header: React.FC = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className="text-white hover:opacity-80 transition-opacity"
+                className="text-gray-300 hover:text-neon-blue font-medium transition-colors relative group"
               >
                 {item.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-blue transition-all group-hover:w-full"></span>
               </Link>
             ))}
+            <Link
+              to="/contact"
+              className="px-6 py-2 bg-cyber-blue/10 hover:bg-cyber-blue/20 text-neon-blue border border-cyber-blue/50 rounded-md transition-all hover:shadow-[0_0_15px_rgba(0,240,255,0.3)]"
+            >
+              Get Started
+            </Link>
           </div>
 
           <button
@@ -67,32 +82,31 @@ export const Header: React.FC = () => {
 
       {mobileMenuOpen && (
         <>
-          {/* Backdrop overlay */}
           <div
-            className="md:hidden fixed inset-0 top-16 sm:top-20 bg-black/50 backdrop-blur-sm z-40"
+            className="md:hidden fixed inset-0 top-20 bg-black/60 backdrop-blur-sm z-40"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
-          {/* Mobile menu */}
-          <div
-            className="md:hidden fixed inset-x-0 top-16 sm:top-20 z-40 overflow-y-auto"
-            style={{
-              background: "linear-gradient(135deg, #0A1828 0%, #051018 100%)",
-              maxHeight: "calc(100vh - 4rem)",
-            }}
-          >
-            <div className="flex flex-col items-stretch py-6 px-4 space-y-2 safe-area-inset">
+          <div className="md:hidden fixed inset-x-0 top-20 z-40 bg-cyber-black border-b border-white/10">
+            <div className="flex flex-col p-4 space-y-2">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-white text-lg sm:text-xl font-semibold hover:text-cyber-teal hover:bg-white/5 transition-colors px-6 py-4 rounded-lg text-center min-h-[48px] flex items-center justify-center"
+                  className="text-gray-300 hover:text-neon-blue hover:bg-white/5 px-4 py-3 rounded-lg transition-colors font-medium"
                 >
                   {item.name}
                 </Link>
               ))}
+              <Link
+                to="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-4 w-full text-center px-6 py-3 bg-cyber-blue/10 text-neon-blue border border-cyber-blue/50 rounded-lg font-medium"
+              >
+                Get Started
+              </Link>
             </div>
           </div>
         </>

@@ -12,7 +12,7 @@ export const HomePage: React.FC = () => {
       <StatsSection />
       <PlatformOverviewSection />
       <IndustriesSection />
-      <WhyRawdahSection />
+      {/* <WhyRawdahSection /> */}
     </Layout>
   );
 };

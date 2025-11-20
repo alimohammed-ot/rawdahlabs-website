@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Twitter } from "lucide-react";
-import { colors, fontSize } from "../../styles/design-tokens";
+import { Linkedin, Twitter, Mail, MapPin } from "lucide-react";
 import { siteContent } from "../../content/site-content";
 
 const footerSections = [
@@ -39,56 +38,46 @@ const footerSections = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer
-      className="py-16"
-      style={{ backgroundColor: colors.primary.navyBlue }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+    <footer className="relative bg-cyber-black border-t border-white/5">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/5 to-transparent pointer-events-none"></div>
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
           <div className="lg:col-span-1">
-            <h3
-              className="font-bold mb-4"
-              style={{
-                fontSize: fontSize.xl,
-                color: colors.neutral.white,
-              }}
-            >
+            <h3 className="text-2xl font-display font-bold text-white mb-4">
               {siteContent.company.name}
             </h3>
-            <p
-              className="mb-4"
-              style={{
-                fontSize: fontSize.sm,
-                color: colors.neutral.lightGray,
-              }}
-            >
+            <p className="text-sm text-gray-400 mb-6 leading-relaxed">
               {siteContent.company.description}
             </p>
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm text-gray-400">
+                <MapPin size={16} className="text-cyan-400" />
+                {siteContent.company.location}
+              </div>
+              <div className="flex items-center gap-2 text-sm text-gray-400">
+                <Mail size={16} className="text-cyan-400" />
+                {siteContent.company.email}
+              </div>
+            </div>
           </div>
 
           {footerSections.map((section) => (
             <div key={section.title}>
-              <h4
-                className="font-semibold mb-4"
-                style={{
-                  fontSize: fontSize.base,
-                  color: colors.neutral.white,
-                }}
-              >
+              <h4 className="text-base font-semibold text-white mb-4">
                 {section.title}
               </h4>
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 {section.links.map((link) => (
                   <li key={link.path}>
                     <Link
                       to={link.path}
-                      className="hover:opacity-80 transition-opacity"
-                      style={{
-                        fontSize: fontSize.sm,
-                        color: colors.neutral.lightGray,
-                      }}
+                      className="text-sm text-gray-400 hover:text-neon-blue transition-colors inline-flex items-center group"
                     >
-                      {link.name}
+                      <span className="group-hover:translate-x-1 transition-transform">
+                        {link.name}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -97,47 +86,25 @@ export const Footer: React.FC = () => {
           ))}
         </div>
 
-        <div
-          className="pt-8 border-t flex flex-col md:flex-row justify-between items-center"
-          style={{ borderColor: `${colors.neutral.white}20` }}
-        >
-          <div className="mb-4 md:mb-0">
-            <p
-              style={{
-                fontSize: fontSize.sm,
-                color: colors.neutral.lightGray,
-              }}
-            >
-              {siteContent.company.location}
-            </p>
-            <p
-              className="mt-2"
-              style={{
-                fontSize: fontSize.sm,
-                color: colors.neutral.lightGray,
-              }}
-            >
-              © {new Date().getFullYear()} {siteContent.company.name}. All
-              rights reserved.
-            </p>
-          </div>
+        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-gray-400">
+            © {new Date().getFullYear()} {siteContent.company.name}. All rights reserved.
+          </p>
 
-          <div className="flex space-x-4">
+          <div className="flex items-center gap-4">
             <a
               href="#"
-              className="hover:opacity-80 transition-opacity"
-              style={{ color: colors.neutral.white }}
+              className="w-10 h-10 rounded-lg bg-white/5 hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/30 flex items-center justify-center text-gray-400 hover:text-neon-blue transition-all"
               aria-label="LinkedIn"
             >
-              <Linkedin size={24} />
+              <Linkedin size={20} />
             </a>
             <a
               href="#"
-              className="hover:opacity-80 transition-opacity"
-              style={{ color: colors.neutral.white }}
+              className="w-10 h-10 rounded-lg bg-white/5 hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/30 flex items-center justify-center text-gray-400 hover:text-neon-blue transition-all"
               aria-label="Twitter"
             >
-              <Twitter size={24} />
+              <Twitter size={20} />
             </a>
           </div>
         </div>
