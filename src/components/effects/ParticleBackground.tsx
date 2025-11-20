@@ -28,7 +28,7 @@ export const ParticleBackground: React.FC = () => {
     window.addEventListener('resize', resizeCanvas);
 
     const particles: Particle[] = [];
-    const particleCount = 50;
+    const particleCount = 200;
 
     // Initialize particles
     for (let i = 0; i < particleCount; i++) {

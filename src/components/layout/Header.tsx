@@ -61,12 +61,6 @@ export const Header: React.FC = () => {
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-blue transition-all group-hover:w-full"></span>
               </Link>
             ))}
-            <Link
-              to="/contact"
-              className="px-6 py-2 bg-cyber-blue/10 hover:bg-cyber-blue/20 text-neon-blue border border-cyber-blue/50 rounded-md transition-all hover:shadow-[0_0_15px_rgba(0,240,255,0.3)]"
-            >
-              Get Started
-            </Link>
           </div>
 
           <button
@@ -100,13 +94,6 @@ export const Header: React.FC = () => {
                   {item.name}
                 </Link>
               ))}
-              <Link
-                to="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 w-full text-center px-6 py-3 bg-cyber-blue/10 text-neon-blue border border-cyber-blue/50 rounded-lg font-medium"
-              >
-                Get Started
-              </Link>
             </div>
           </div>
         </>
