@@ -82,7 +82,7 @@ export const Header: React.FC = () => {
             aria-hidden="true"
           />
 
-          <div className="md:hidden fixed inset-x-0 top-20 z-40 bg-cyber-black border-b border-white/10">
+          <div className="md:hidden fixed inset-x-0 top-20 z-40 bg-black/90 border-b border-white/10">
             <div className="flex flex-col p-4 space-y-2">
               {navItems.map((item) => (
                 <Link
